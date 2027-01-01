@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+ <html lang="id">
+ <head>
+   <meta charset="UTF-8">
+   <meta name="viewport" content="width=device-width, initial-scale=1">
+   <meta name="theme-color" content="#9f1020">
+   <title>NextWatchVidio — Watch Now</title>
+   <style>
+     :root {
+       --bg: #160608;
+       --panel: #2a0d12;
+       --panel-2: #3a1118;
+       --orange: #ff303d;
+       --gold: #ff7a7a;
+       --cyan: #ffb3b8;
+       --muted: #d8b8bc;
+     }
+     * { box-sizing: border-box; margin: 0; padding: 0; }
+     body {
+       min-height: 100vh;
+       color: #fff;
+       font-family: Inter, system-ui, -apple-system, "Segoe UI", sans-serif;
+       background:
+         radial-gradient(ellipse at 0 0, #65151f 0, transparent 36%),
+         radial-gradient(ellipse at 100% 22%, #4b1019 0, transparent 36%),
+         var(--bg);
+     }
+     .page { width: min(100%, 760px); margin: auto; padding: 0 14px 34px; }
+     .header {
+       display: flex; align-items: center; justify-content: space-between;
+       gap: 12px; padding: 22px 4px;
+     }
+     .logo { display: flex; align-items: center; gap: 10px; font-size: 21px; font-weight: 950; letter-spacing: -.7px; }
+     .logo-icon {
+       display: grid; place-items: center; width: 42px; height: 42px;
+       border-radius: 14px; background: linear-gradient(140deg, #e51b2b, #ff626b);
+       box-shadow: 0 8px 28px #ff303d55;
+     }
+     .logo span { color: var(--gold); }
+     .header-badge {
+       padding: 8px 12px; border: 1px solid #ff7a7a66; border-radius: 30px;
+       color: var(--gold); background: #ff303d18; font-size: 10px;
+       font-weight: 900; letter-spacing: 1.2px;
+     }
+     .hero { padding: 10px 4px 22px; }
+     .eyebrow {
+       display: inline-flex; align-items: center; gap: 8px; margin-bottom: 12px;
+       color: var(--gold); font-size: 10px; font-weight: 900; letter-spacing: 2px;
+     }
+     .live-dot { width: 8px; height: 8px; border-radius: 50%; background: #ff2638; box-shadow: 0 0 12px #ff2638; }
+     h1 { font-size: clamp(30px, 7vw, 46px); line-height: 1.08; letter-spacing: -1.5px; font-weight: 950; }
+     h1 span { color: var(--orange); }
+     .hero p { margin-top: 12px; color: var(--muted); font-size: 13px; line-height: 1.7; }
+     .ad-box {
+       margin: 12px 0 18px; padding: 13px; min-height: 58px; overflow: hidden;
+       border: 1px solid #ff626b55; border-radius: 17px;
+       background: linear-gradient(140deg, #3a1118, #21090e);
+       box-shadow: 0 10px 28px #0003;
+     }
+     .ad-label {
+       display: flex; align-items: center; justify-content: center; gap: 9px;
+       margin-bottom: 10px; color: #d9aeb3; font-size: 9px;
+       font-weight: 900; letter-spacing: 2px;
+     }
+     .ad-label::before, .ad-label::after { content: ""; width: 32px; height: 1px; background: #ff7a7a88; }
+     .ad-slot { width: 100%; min-width: 0; overflow-wrap: anywhere; }
+     .feature-strip {
+       display: flex; align-items: center; gap: 12px; margin: 0 0 16px;
+       padding: 14px; border: 1px solid #ff303d66; border-radius: 16px;
+       background: linear-gradient(110deg, #ff303d30, #ff7a7a12, #8d101b20);
+     }
+     .feature-icon {
+       display: grid; place-items: center; width: 44px; height: 44px; flex: 0 0 auto;
+       border-radius: 14px; background: #ff303d35; font-size: 21px;
+     }
+     .feature-title { margin-bottom: 4px; color: var(--gold); font-size: 11px; font-weight: 950; letter-spacing: 1px; }
+     .feature-text { color: #c1cbe0; font-size: 11px; line-height: 1.55; }
+     .video-card {
+       overflow: hidden; border: 1px solid #ff626b77; border-radius: 23px;
+       background: linear-gradient(155deg, #3a1118, #21090e 75%);
+       box-shadow: 0 20px 55px #0007, 0 0 30px #ff303d20;
+     }
+     .card-top {
+       display: flex; align-items: center; justify-content: space-between;
+       gap: 10px; padding: 16px;
+     }
+     .card-title { display: flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 900; }
+     .card-title span { color: var(--gold); }
+     .quality {
+       padding: 6px 9px; border: 1px solid #ffb3b877; border-radius: 7px;
+       color: var(--cyan); background: #ff303d18; font-size: 9px; font-weight: 900;
+     }
+     .video-wrap { position: relative; width: 100%; background: #02050b; }
+     video {
+       display: block; width: 100%; max-height: 76vh; aspect-ratio: 16 / 9;
+       object-fit: contain; background: #02050b;
+     }
+     .video-status {
+       display: flex; align-items: center; justify-content: space-between;
+       gap: 10px; padding: 12px 15px; color: var(--muted); font-size: 11px;
+       border-top: 1px solid #ffffff12;
+     }
+     .status-live { display: inline-flex; align-items: center; gap: 7px; color: #ff9a9f; font-weight: 800; }
+     .status-live::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: #ff2638; }
+     .engagement {
+       display: flex; align-items: center; justify-content: space-between;
+       gap: 10px; padding: 14px 15px; border-top: 1px solid #ffffff12;
+     }
+     .stats { display: flex; flex-wrap: wrap; gap: 14px; }
+     .stat { color: #e0c1c5; font-size: 11px; }
+     .stat strong { color: var(--cyan); }
+     .like-button {
+       flex: 0 0 auto; padding: 9px 13px; border: 1px solid #ff626b99;
+       border-radius: 24px; color: #ffb3b8; background: #ff303d25;
+       font-size: 11px; font-weight: 900; cursor: pointer;
+     }
+     .like-button.liked { color: var(--gold); background: #ff303d50; }
+     .content { padding: 20px 5px; }
+     .content h2 { margin-bottom: 9px; font-size: 21px; font-weight: 950; }
+     .content p { color: var(--muted); font-size: 12px; line-height: 1.8; }
+     .footer { padding: 22px 8px 5px; color: #b98c92; text-align: center; font-size: 10px; line-height: 1.9; }
+     @media (max-width: 420px) {
+       .logo { font-size: 18px; }
+       .header-badge { font-size: 8px; padding: 7px 9px; }
+       .engagement { align-items: flex-start; }
+       .stats { gap: 8px; }
+     }
+     @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: .01ms !important; } }
+
+    /* Christmas visual layer — presentation only */
+    body::before {
+      content: "🎄"; position: fixed; top: 12px; left: 12px;
+      font-size: clamp(24px, 4vw, 42px); opacity: .72; z-index: 4;
+      pointer-events: none; filter: drop-shadow(0 4px 10px #0008);
+    }
+    body::after {
+      content: "🎅"; position: fixed; top: 12px; right: 12px;
+      font-size: clamp(24px, 4vw, 42px); opacity: .72; z-index: 4;
+      pointer-events: none; filter: drop-shadow(0 4px 10px #0008);
+    }
+    .christmas-garland {
+      position: fixed; z-index: 3; top: 0; left: 0; right: 0;
+      height: 5px; pointer-events: none;
+      background: repeating-linear-gradient(90deg,#d7192d 0 18px,#f4d27a 18px 28px,#176b3a 28px 46px);
+      box-shadow: 0 2px 12px #e7c36a88;
+    }
+    .snow-layer {
+      position: fixed; inset: 0; z-index: 5; pointer-events: none;
+      overflow: hidden;
+    }
+    .snowflake {
+      position: absolute; top: -12px; color: #fff;
+      text-shadow: 0 0 8px #fff, 0 0 14px #bdeaff;
+      animation: christmas-fall linear infinite;
+      user-select: none;
+    }
+    @keyframes christmas-fall {
+      0% { transform: translate3d(0,-5vh,0) rotate(0deg); opacity: 0; }
+      10% { opacity: .9; }
+      90% { opacity: .8; }
+      100% { transform: translate3d(35px,110vh,0) rotate(360deg); opacity: 0; }
+    }
+    .header, .hero, .ad-box, .feature-strip, .video-card, footer {
+      position: relative;
+    }
+    .video-card {
+      border-color: #d8a84d99;
+      box-shadow: 0 20px 55px #0008, 0 0 28px #d7192d30, inset 0 1px #fff2;
+    }
+    .header-badge, .quality {
+      border-color: #d9b65c99;
+      box-shadow: 0 0 14px #d9b65c18;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .snowflake { animation: none; display: none; }
+    }
+   </style>
+ </head>
+ <body>
+  <div class="christmas-garland" aria-hidden="true"></div>
+  <div class="snow-layer" id="christmasSnow" aria-hidden="true"></div>
+   <main class="page">
+     <header class="header">
+       <div class="logo">
+         <div class="logo-icon" aria-hidden="true">▶</div>
+         <div>NextWatch<span>Vidio</span></div>
+       </div>
+       <div class="header-badge">VIDEO HUB</div>
+     </header>
+ <br>
+     <section class="hero">
+       <div class="eyebrow"><span class="live-dot"></span> YOUR DAILY VIDEO SPOT</div>
+       <h1>Press Play.<br><span>Enjoy the Moment.</span></h1>
+       <p>Watch the featured video directly on this page. Sit back and enjoy.</p>
+     </section>
+ <br>
+     <!-- IKLAN 1 - SCRIPT ASLI -->
+     <div class="ad-box">
+       <div class="ad-label">ADVERTISEMENT</div>
+       <div class="ad-slot">
+         <script data-cfasync="false" async type="text/javascript" src="https://qw.rolledipocras.com/tiTtAiKEeLuZ/151239"></script>
+       </div>
+     </div>
+ <br>
+     <section class="feature-strip">
+       <div class="feature-icon">🔥</div>
+       <div>
+         <div class="feature-title">FEATURED VIDEO</div>
+         <div class="feature-text">Tranding Viral</div>
+       </div>
+     </section>
+ <br>
+     <article class="video-card">
+       <div class="card-top">
+         <div class="card-title"><span>✦</span> Now Playing</div>
+         <div class="quality">HD VIDEO</div>
+       </div>
+ <br>
+       <div class="video-wrap">
+         <video id="mainVideo" autoplay muted playsinline controls preload="metadata">
+           <!-- GANTI URL DI BAWAH INI DENGAN LINK FILE VIDEO MP4 ANDA -->
+           <source id="videoSource" src="" type="video/mp4">
+           Browser Anda tidak mendukung pemutar video HTML5.
+         </video>
+       </div>
+ <br>
+       <div class="video-status">
+         <span class="status-live">NOW PLAYING</span>
+         <span id="playStatus">Loading...</span>
+       </div>
+ <br>
+       <div class="engagement">
+         <div class="stats">
+           <div class="stat">◉ <strong>12.8K</strong> views*</div>
+           <div class="stat">♥ <strong id="likeCount">2.4K</strong> likes*</div>
+         </div>
+         <button class="like-button" id="likeButton" type="button" aria-pressed="false">♡ Like</button>
+       </div>
+     </article>
+ <br>
+     <section class="content">
+       <h2>Ready to Watch?</h2>
+       <p> WatchNow</p>
+     </section>
+ <br>
+     <footer class="footer">
+       <div>© <span id="year"></span> NextWatchVidio</div>
+       <div>Discover • Explore • Watch</div>
+       <div>*Angka views dan likes hanya contoh tampilan, bukan statistik langsung.</div>
+     </footer>
+   </main>
+ <br>
+   <script>
+     (function () {
+       document.getElementById("year").textContent = new Date().getFullYear();
+ <br>
+       // GANTI HANYA NILAI INI: isi dengan ID Videy atau URL MP4 langsung.
+       const VIDEO_ID = "xiqAgHj21";
+       let video = VIDEO_ID.trim();
+ <br>
+       // Terima URL langsung hanya jika menggunakan HTTP/HTTPS.
+       if (/^https?:\/\//i.test(video)) {
+         // URL video langsung.
+       } else {
+         // ID Videy: hanya karakter yang aman untuk ID.
+         if (!/^[a-zA-Z0-9_-]+$/.test(video)) {
+           console.error("VIDEO_ID tidak valid. Periksa ID atau URL video.");
+           video = "";
+         } else {
+           video = "https\://cdn.videy.co/" + video;
+         }
+       }
+ <br>
+       // Tambahkan .mp4 jika belum ada ekstensi.
+       if (video && !/\.mp4(?:[?#].*)?$/i.test(video)) {
+         video += ".mp4";
+       }
+ <br>
+       const player = document.getElementById("mainVideo");
+       const source = document.getElementById("videoSource");
+       const status = document.getElementById("playStatus");
+       if (!player || !source || !status) return;
+ <br>
+       player.addEventListener("playing", function () {
+         status.textContent = "Video sedang diputar";
+       });
+       player.addEventListener("waiting", function () {
+         status.textContent = "Memuat video…";
+       });
+       player.addEventListener("error", function () {
+         status.textContent = "Video tidak dapat dimuat. Periksa ID atau URL.";
+       });
+ <br>
+       if (!video) {
+         status.textContent = "Masukkan ID Videy atau URL MP4 pada VIDEO_ID";
+         return;
+       }
+ <br>
+       source.src = video;
+       player.load();
+ <br>
+       // Autoplay dicoba dalam keadaan mute agar lebih kompatibel dengan browser.
+       const playAttempt = player.play();
+       if (playAttempt && typeof playAttempt.catch === "function") {
+         playAttempt.catch(function () {
+           status.textContent = "Tekan play untuk memulai video";
+         });
+       }
+     })();
+ <br>
+     (function () {
+       const button = document.getElementById("likeButton");
+       const count = document.getElementById("likeCount");
+       if (!button || !count) return;
+ <br>
+       const initialLikes = 2400;
+       let liked = false;
+       function formatCount(number) {
+         return number >= 1000
+           ? (number / 1000).toFixed(1).replace(/\.0$/, "") + "K"
+           : String(number);
+       }
+       button.addEventListener("click", function () {
+         liked = !liked;
+         count.textContent = formatCount(initialLikes + (liked ? 1 : 0));
+         button.classList.toggle("liked", liked);
+         button.setAttribute("aria-pressed", String(liked));
+         button.textContent = liked ? "♥ Liked" : "♡ Like";
+       });
+     })();
+   </script>
+ <br>
+   <!-- HISTATS - KODE ASLI -->
+   <script type="text/javascript">
+     var _Hasync = _Hasync || [];
+     _Hasync.push(["Histats.start", "1,5044704,4,0,0,0,00010000"]);
+     _Hasync.push(["Histats.fasi", "1"]);
+     _Hasync.push(["Histats.track_hits", ""]);
+     (function () {
+       var hs = document.createElement("script");
+       hs.type = "text/javascript";
+       hs.async = true;
+       hs.src = "https\://s10.histats.com/js15_as.js";
+       hs.onload = function () {
+         console.log("Histats script berhasil dimuat.");
+       };
+       hs.onerror = function () {
+         console.error("Histats gagal dimuat.");
+       };
+       (document.head || document.body).appendChild(hs);
+     })();
+   </script>
+   <noscript>
+     <a href="https\://www.histats.com/" target="_blank" rel="noopener noreferrer">
+       <img src="https\://sstatic1.histats.com/0.gif?5044778&101" alt="" border="0">
+     </a>
+   </noscript>
+   <!-- END HISTATS -->
+ 
+  <script>
+    (() => {
+      const layer = document.getElementById('christmasSnow');
+      if (!layer || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+      const symbols = ['❄', '✦', '❅'];
+      const count = 46;
+      for (let i = 0; i < count; i++) {
+        const flake = document.createElement('span');
+        flake.className = 'snowflake';
+        flake.textContent = symbols[Math.floor(Math.random() * symbols.length)];
+        flake.style.left = `${Math.random() * 100}%`;
+        flake.style.fontSize = `${8 + Math.random() * 13}px`;
+        flake.style.animationDuration = `${8 + Math.random() * 13}s`;
+        flake.style.animationDelay = `${-Math.random() * 20}s`;
+        flake.style.opacity = `${0.35 + Math.random() * 0.6}`;
+        layer.appendChild(flake);
+      }
+    })();
+  </script>
+
+</body>
+ </html>

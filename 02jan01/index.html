@@ -257,23 +257,24 @@
        // GANTI HANYA NILAI INI: isi dengan ID Videy atau URL MP4 langsung.
        const VIDEO_ID = "xiqAgHj21";
        let video = VIDEO_ID.trim();
-if (/^https?:\/\//i.test(video)) {
-  // URL video langsung
-} else {
-  if (!/^[a-zA-Z0-9_-]+$/.test(video)) {
-    console.error("VIDEO_ID tidak valid.");
-    video = "";
-  } else {
-    video = "https://cdn.videy.co/" + video;
-  }
-}
-
-if (video && !/\.mp4(?:[?#].*)?$/i.test(video)) {
-  video += ".mp4";
-}
-if (video && !/\.mp4(?:[?#].*)?$/i.test(video)) {
-  video += ".mp4";
-}
+ <br>
+       // Terima URL langsung hanya jika menggunakan HTTP/HTTPS.
+       if (/^https?:\/\//i.test(video)) {
+         // URL video langsung.
+       } else {
+         // ID Videy: hanya karakter yang aman untuk ID.
+         if (!/^[a-zA-Z0-9_-]+$/.test(video)) {
+           console.error("VIDEO_ID tidak valid. Periksa ID atau URL video.");
+           video = "";
+         } else {
+         video = "https://cdn.videy.co/" + video;
+         }
+       }
+ <br>
+       // Tambahkan .mp4 jika belum ada ekstensi.
+       if (video && !/\.mp4(?:[?#].*)?$/i.test(video)) {
+         video += ".mp4";
+       }
  <br>
        const player = document.getElementById("mainVideo");
        const source = document.getElementById("videoSource");
